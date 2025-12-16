@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="img-header">
+    <img src="assets/imagemPaisagem.jpeg" alt="Imagem de uma paisagem" />
+  </div>
+  <div class="container-formulario">
+    <form [formGroup]="formulario" (ngSubmit)="cadastrarUsuario()">
+      <input formControlName="nome" type="text" />
+      <div
+        *ngIf="
+          formulario.get('nome')?.invalid && formulario.get('nome')?.touched
+        "
+      >
+        O nome é obrigatório e deve conter ao menos 3 caracteres
+      </div>
+
+      <input formControlName="email" type="text" />
+      <div
+        *ngIf="
+          formulario.get('email')?.invalid && formulario.get('email')?.touched
+        "
+      >
+        O e-mai é obrigatório e deve conter o formato padrão
+      </div>
+
+      <button type="submit">SALVAR</button>
+    </form>
+  </div>
+
+  <div class="container-usuarios" *ngIf="usuarios.length > 0">
+    <div class="header-usuarios">
+      <div>Nome</div>
+      <div>E-mail</div>
+    </div>
+    <ng-container *ngFor="let usuario of usuarios">
+      <div class="card-usuario">
+        <div class="nome">{{ usuario.nome }}</div>
+        <div class="email">{{ usuario.email }}</div>
+      </div>
+    </ng-container>
+  </div>
+
+  <div *ngIf="usuarios.length == 0" class="vazio">
+    <h2>Nenhum usuário cadastrado</h2>
+  </div>
+</div>
